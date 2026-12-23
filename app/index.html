@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Vocary on the App Store</title>
+<meta name="description" content="Vocary: learn the words you look up, and keep them. Free on the App Store.">
+<meta name="apple-itunes-app" content="app-id=6759274413">
+<meta property="og:title" content="Vocary: Vocabulary Builder">
+<meta property="og:description" content="Learn the words you look up, and keep them. Free on the App Store.">
+<meta property="og:url" content="https://getvocary.com/app">
+<meta property="og:image" content="https://getvocary.com/apple-touch-icon.png">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://getvocary.com/app">
+<!-- Without JavaScript, still go to the App Store after a moment. -->
+<noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/app/id6759274413"></noscript>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1421; color: #eef1f7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; text-align: center; }
+  img { width: 88px; height: 88px; border-radius: 20px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 18px 0 6px; }
+  p { margin: 0 0 22px; color: rgba(238, 241, 247, 0.6); font-size: 15px; }
+  a.get { display: inline-block; background: #52c468; color: #0d1421; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 26px; border-radius: 14px; }
+  a.home { margin-top: 18px; color: rgba(238, 241, 247, 0.38); font-size: 13px; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/apple-touch-icon.png" alt="Vocary app icon">
+  <h1>Vocary</h1>
+  <p>Opening the App Store…</p>
+  <a class="get" href="https://apps.apple.com/app/id6759274413">Get Vocary on the App Store</a>
+  <a class="home" href="/">getvocary.com</a>
+</main>
+<script>
+// getvocary.com/app → the App Store. Add ?s=<name> to see which shout-out sent people (GA event app_link, param source).
+(function () {
+  var STORE = 'https://apps.apple.com/app/id6759274413';
+  var src = (new URLSearchParams(location.search).get('s') || 'direct').slice(0, 40);
+  var ua = navigator.userAgent || '';
+  var from = /TikTok|musical_ly|Bytedance/i.test(ua) ? 'tiktok' : /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV/i.test(ua) ? 'facebook' : /Twitter/i.test(ua) ? 'x' : 'browser';
+  var gone = false;
+  function go() { if (!gone) { gone = true; location.replace(STORE); } }
+  var GA_ID = /(^|\.)getvocary\.com$/.test(location.hostname) ? 'G-DTV73NDTNP' : ''; // only the live site counts, not previews
+  if (!GA_ID) { setTimeout(go, 300); return; }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  var g = document.createElement('script');
+  g.async = true;
+  g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(g);
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+  gtag('event', 'app_link', { source: src, in_app_browser: from, transport_type: 'beacon', event_callback: go });
+  setTimeout(go, 900); // never wait longer than this for analytics
+})();
+</script>
+</body>
+</html>
